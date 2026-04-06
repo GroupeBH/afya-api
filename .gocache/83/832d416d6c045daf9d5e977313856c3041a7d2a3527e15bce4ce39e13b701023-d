@@ -1,0 +1,6 @@
+./handler.go
+./model.go
+./provider.go
+./repository.go
+./routes.go
+./service.go

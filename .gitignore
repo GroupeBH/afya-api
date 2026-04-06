@@ -1,0 +1,12 @@
+.env
+.env.docker
+.env.production
+.gocache/
+.gocache-local/
+.gomodcache-local/
+bin/
+coverage.out
+
+!.env.example
+!.env.docker.example
+!.env.production.example

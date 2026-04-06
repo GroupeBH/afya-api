@@ -1,0 +1,203 @@
+Cahier des Charges Fonctionnel - Afya
+. Introduction
+.. Objectif du Document
+Ce document a pour objectif de dtailler les exigences fonctionnelles et non
+fonctionnelles du projet Afya, une application mobile de sant. Il servira de rfrence
+pour les quipes de dveloppement, de conception et les investisseurs, garantissant
+une comprhension commune des fonctionnalits attendues et des contraintes
+techniques.
+.. Contexte du Projet
+Afya est conue pour oprer dans des environnements  faibles ressources,
+notamment en Afrique (par exemple, la Rpublique Dmocratique du Congo),
+caractriss par une connectivit Internet instable, un accs limit aux soins de sant,
+une prvalence dappareils Android dentre de gamme et une pnurie de
+professionnels de la sant.
+.. Concept Cl
+Afya est un assistant de sant intelligent qui aide les patients  dcrire leurs
+symptmes (via texte ou voix), utilise lIA pour analyser ces symptmes (sans poser de
+diagnostic nal), eectue un triage (gravit faible/moyenne/leve), recommande des
+actions (auto-soins ou consultation mdicale), connecte les patients aux mdecins et
+assiste les mdecins avec les donnes et rsums des patients.
+.. Rgle Critique
+LIA NE DOIT PAS fournir de diagnostic mdical. Son rle est dassister, de guider, de
+recommander et dorienter vers un mdecin lorsque cela est ncessaire.
+
+. Exigences Fonctionnelles Dtailles
+.. Module dAuthentication
+Authentication Utilisateur : Les utilisateurs (patients, mdecins,
+administrateurs) doivent pouvoir sauthentier via leur numro de tlphone
+mobile, complt par un code OTP (One-Time Password) envoy par SMS.
+Gestion des Sessions : Utilisation dun systme de jetons JWT (JSON Web
+Token) pour la gestion scurise des sessions utilisateur.
+Gestion des Rles : Le systme doit supporter trois rles distincts avec des
+permissions spciques :
+Patient : Accs aux fonctionnalits lies  la gestion des symptmes, 
+lhistorique mdical, au suivi des mdicaments et  la communication avec
+les mdecins.
+Mdecin : Accs  la liste des patients, aux dossiers mdicaux,  la
+possibilit dajouter des notes de consultation et de prescrire des
+mdicaments.
+Administrateur : Accs aux outils de gestion du systme, des utilisateurs et
+des donnes (non dtaill dans ce document, mais  prvoir).
+.. Module Patient
+Gestion du Prol : Les patients doivent pouvoir crer, consulter et modier leur
+prol personnel (nom, ge, sexe, etc.).
+Historique Mdical : Achage et gestion de lhistorique mdical du patient,
+incluant les consultations passes, les diagnostics (fournis par des mdecins), les
+traitements et les rsultats dexamens.
+Suivi des Mdicaments : Fonctionnalit permettant aux patients denregistrer
+les mdicaments quils prennent, avec des informations sur la posologie et la
+frquence.
+Contact dUrgence : Possibilit denregistrer un ou plusieurs contacts durgence,
+accessibles rapidement en cas de besoin.
+
+.. Module Mdecin
+Liste des Patients : Les mdecins doivent avoir accs  une liste de leurs
+patients, avec la possibilit de rechercher et de ltrer.
+Accs aux Dossiers Mdicaux : Consultation scurise des dossiers mdicaux
+des patients, incluant lhistorique, les symptmes rapports et les interactions
+avec lIA.
+Ajout de Notes de Consultation : Les mdecins doivent pouvoir ajouter des
+notes dtailles aprs chaque consultation.
+Prescriptions : Fonctionnalit permettant aux mdecins de gnrer et de grer
+des prescriptions lectroniques.
+.. Module IA (Trs Important)
+Analyse des Symptmes :
+Entre : Les patients peuvent dcrire leurs symptmes via une interface
+textuelle ou vocale.
+Sortie : LIA doit fournir :
+Un niveau de gravit estim (faible, moyen, lev).
+Des questions de suivi pertinentes pour aner la comprhension des
+symptmes.
+Des recommandations dactions (par exemple, auto-soins, repos,
+hydratation).
+Une suggestion de consulter un mdecin si la gravit est moyenne ou
+leve.
+Moteur de Triage : Un moteur combinant lanalyse de lIA et un systme de score
+bas sur des rgles pour dterminer le niveau de priorit et les actions
+recommandes.
+Mmoire : Le systme doit conserver un historique des conversations et des
+symptmes rapports par le patient pour contextualiser les interactions futures.
+OCR (Reconnaissance Optique de Caractres) : Capacit  lire et  extraire des
+informations pertinentes des prescriptions mdicales et des rsultats de
+laboratoire scanns ou photographis.
+
+Voix : Intgration de fonctionnalits de synthse vocale (Speech-to-Text) pour
+permettre aux patients de dcrire leurs symptmes oralement.
+Assistant Mdecin : LIA doit pouvoir rsumer lhistorique mdical dun patient
+et suggrer des pistes danalyse (non contraignantes) pour aider le mdecin dans
+son diagnostic.
+.. Systme de Chat
+Messagerie Instantane : Permettre une communication scurise et en temps
+rel entre les patients et les mdecins.
+Notications de Chat : Les utilisateurs doivent recevoir des notications pour
+les nouveaux messages.
+.. Notications
+Rappels de Mdicaments : Les patients peuvent congurer des rappels pour la
+prise de leurs mdicaments.
+Alertes : Notications pour des vnements importants (par exemple,
+changement de statut dune consultation, alertes de sant publique).
+Messages : Notications gnrales du systme ou des mdecins.
+.. Mode Hors Ligne
+Stockage Local : Les donnes essentielles (prol patient, historique rcent,
+informations sur les mdicaments) doivent tre stockes localement sur
+lappareil pour permettre une utilisation de base en labsence de connexion
+Internet.
+Synchronisation : Toutes les donnes collectes ou modies en mode hors
+ligne doivent tre automatiquement synchronises avec le serveur ds quune
+connexion Internet stable est rtablie.
+
+. Exigences Non Fonctionnelles
+.. Architecture
+Diagramme dArchitecture Systme : Une description textuelle claire de
+larchitecture globale du systme, incluant les dirents composants et leurs
+interactions.
+Architecture Microservices : Le backend doit tre conu comme une
+architecture microservices, avec un service backend principal en Golang et un
+service IA distinct.
+Conception de la Communication API : Dnition claire des API RESTful pour la
+communication entre les dirents services (mobile, backend, IA).
+Description du Flux de Donnes : Documentation du parcours des donnes 
+travers le systme, de la saisie utilisateur  la base de donnes et vice-versa.
+.. Conception de la Base de Donnes
+Collections MongoDB : Dnition des collections MongoDB ncessaires (par
+exemple, utilisateurs, patients, mdecins, consultations, messages,
+mdicaments).
+Champs et Relations : Spcication des champs pour chaque collection et des
+relations entre elles.
+Stratgie dIndexation : Planication des index pour optimiser les performances
+des requtes.
+.. Scurit
+Authentication JWT : Implmentation robuste de lauthentication JWT pour
+scuriser laccs aux ressources.
+Chirement des Donnes : Toutes les donnes sensibles (en transit et au repos)
+doivent tre chires.
+Contrle dAccs Bas sur les Rles (RBAC) : Mise en place dun systme RBAC
+pour garantir que seuls les utilisateurs autoriss peuvent accder  certaines
+fonctionnalits ou donnes.
+
+Gestion des Donnes de Sant Sensibles : Conformit avec les rglementations
+de protection des donnes de sant (par exemple, HIPAA, RGPD si applicable) et
+mise en uvre de mesures de scurit spciques pour ces donnes.
+.. DevOps & Dploiement
+Conguration AWS EC : Dploiement de lapplication sur des instances AWS
+EC.
+Proxy Inverse Nginx : Utilisation de Nginx comme proxy inverse pour grer le
+trac et la scurit.
+Docker : (Recommand) Conteneurisation des services pour faciliter le
+dploiement et la gestion.
+Suggestions CI/CD : Mise en place de pipelines dintgration continue et de
+dploiement continu.
+.. Performance
+Stratgie de Mise en Cache Redis : Utilisation de Redis pour la mise en cache
+des donnes frquemment accdes et la gestion de la mmoire.
+Optimisation API : Conception dAPI ecaces et optimisation des requtes pour
+minimiser la latence.
+Considrations pour Faible Bande Passante : Optimisation des transferts de
+donnes et des ressources pour garantir une bonne performance mme avec une
+connectivit Internet limite.
+.. Directives UX/UI
+Interface Simple : Conception dune interface utilisateur intuitive et facile 
+utiliser, adapte aux utilisateurs dappareils dentre de gamme.
+Faible Consommation de Donnes : Optimisation de linterface et des
+fonctionnalits pour minimiser la consommation de donnes mobiles.
+Support Multilingue : Lapplication doit supporter au moins le Franais, le
+Lingala et le Swahili.
+
+.. Tests
+Tests Unitaires : Mise en place de tests unitaires pour valider le bon
+fonctionnement des composants individuels.
+Tests API : Tests des API pour sassurer de leur robustesse et de leur conformit
+aux spcications.
+Scnarios dvaluation de lIA : Dveloppement de scnarios spciques pour
+valuer la prcision et la pertinence des rponses de lIA.
+. Technologies Utilises (Tech Stack)
+Mobile : React Native (Expo), TypeScript
+Backend : Golang, Gin framework
+Service IA : Python, LangChain, OpenAI API (ou LLM quivalent)
+Infrastructure : AWS EC, MongoDB (Atlas), Redis (cache + mmoire)
+. Feuille de Route (Roadmap)
+Phase  : MVP (Minimum Viable Product) - Fonctions dauthentication, module
+patient de base, analyse de symptmes IA initiale, chat.
+Phase  : Amlioration de lIA et du systme de chat - Moteur de triage avanc,
+assistant mdecin, notications.
+Phase  : IA avance et fonctionnalits supplmentaires - OCR, support
+multilingue tendu, intgrations tierces.
+. Mtriques Cls de Performance (KPI) et Business
+Croissance Utilisateur : Nombre dinscriptions et dutilisateurs actifs.
+Engagement : Frquence dutilisation de lapplication, dure des sessions,
+nombre dinteractions avec lIA.
+Prcision de lIA : valuation de la pertinence des recommandations et du triage
+de lIA.
+
+Impact Mdical : Rduction des visites inutiles aux cliniques, amlioration de
+laccs aux soins, satisfaction des patients et des mdecins.
+. Format de Sortie
+Le document est structur avec des titres clairs, dtaill et professionnel, conu pour
+tre directement exploitable par les quipes de dveloppement et de conception, ainsi
+que pour les investisseurs.
+... Diagramme dArchitecture Systme
+Voici une reprsentation visuelle de larchitecture globale du systme Afya :
+... Diagramme de Flux de Donnes
+Voici un aperu du ux de donnes pour lanalyse des symptmes :
+
